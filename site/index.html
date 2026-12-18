@@ -1,16 +1,23 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <link rel="icon" type="image/x-icon" href="./icons/favicon.ico?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=3">
-<link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png?v=3">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=3">
-<link rel="manifest" href="./manifest.json?v=3">
-<meta name="theme-color" content="#0d3b36">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="موسوعة ثنائية اللغة عن علماء المسلمين وإسهاماتهم في الرياضيات والطب والفلك والهندسة والكيمياء، مع راوٍ صوتي. A bilingual encyclopedia of Muslim scholars and their impact on modern science." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="علماء المسلمين وإسهاماتهم العلمية | Muslim Scholars and Modern Science" />
+    <meta property="og:description" content="موسوعة ثنائية اللغة عن علماء المسلمين وأثرهم في العلم الحديث، مع راوٍ صوتي." />
+    <meta property="og:url" content="https://scientists.elwazir.org/site/" />
+    <meta property="og:image" content="https://scientists.elwazir.org/site/assets/hero-islamic-science.webp" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/x-icon" href="./icons/favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png?v=3">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=3">
+    <link rel="manifest" href="./manifest.json?v=3">
+    <meta name="theme-color" content="#0d3b36">
     <title>علماء المسلمين وإسهاماتهم العلمية</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231ca7a8'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23f6bd3f'/%3E%3Cpath d='M16 34h32M32 16v32M21 21l22 22M43 21 21 43' stroke='%23fffaf0' stroke-width='4'/%3E%3C/svg%3E" />
     <link rel="preload" as="image" href="assets/hero-islamic-science.webp" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -27,11 +34,11 @@
           </div>
           <div class="voice-pick">
             <button class="voice-button" id="voiceButton" type="button" aria-haspopup="true" aria-expanded="false" title="اختيار صوت الراوي / Choose narrator voice">
-              <span>🎙</span><span id="voiceCurrent">عبدالله</span>
+              <span aria-hidden="true">🎙</span><span id="voiceCurrent">عبدالله</span>
             </button>
             <div class="voice-menu" id="voiceMenu" role="menu" hidden></div>
           </div>
-          <button class="icon-button" id="stopNarration" type="button" title="إيقاف الصوت / Stop narration">■</button>
+          <button class="icon-button" id="stopNarration" type="button" title="إيقاف الصوت / Stop narration" aria-label="إيقاف الصوت / Stop narration">■</button>
         </div>
       </nav>
       <section class="hero__content">
@@ -88,5 +95,12 @@
 
     <script src="scripts/data.js"></script>
     <script src="scripts/app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => console.error("Service worker registration failed:", err));
+        });
+      }
+    </script>
   </body>
 </html>
