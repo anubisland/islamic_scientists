@@ -14,3 +14,7 @@ python scripts\gen_tts.py --force
 ```powershell
 python scripts\gen_tts.py --fields 1 --slots warm --langs ar
 ```
+
+## Hosting
+
+Served at https://scientists.elwazir.org/ (self-hosted, static files). Deploy with `scripts/deploy_elwazir.sh`. GitHub Pages keeps working: all paths are relative.
