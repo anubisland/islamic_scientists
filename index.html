@@ -11,18 +11,10 @@
   <link rel="manifest" href="./manifest.json?v=2">
   <meta name="theme-color" content="#0d3b36">
 
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then(() => console.log('Service Worker Registered'))
-        .catch((err) => console.error('Service Worker Error:', err));
-    });
-  }
-</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="refresh" content="0; url=site/" />
+    <meta name="description" content="موسوعة ثنائية اللغة عن علماء المسلمين وإسهاماتهم العلمية." />
     <title>موسوعة العلماء المسلمين</title>
     <script>
       window.location.replace("site/");
