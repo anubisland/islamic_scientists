@@ -5,12 +5,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 SLUG=scientists
-HOST=admin@ssh.elwazir.org
+HOST=ssh.elwazir.org
 DEST=/mnt/ZFS/elwazir-apps/www/$SLUG
-SSH='ssh -o ProxyCommand="cloudflared access ssh --hostname %h"'
 
 OUT=$(mktemp -d)
-chmod 755 "$OUT"
 trap 'rm -rf "$OUT"' EXIT
 
 cp index.html manifest.json sw.js "$OUT"/
@@ -20,8 +18,14 @@ find "$OUT" \( -name '.*' -o -name '*.map' -o -name '*.env' -o -name '*.pem' -o 
 
 [[ -f "$OUT/index.html" ]] || { echo "index.html missing; refusing to deploy" >&2; exit 1; }
 
-eval "$SSH" "$HOST" "mkdir -p '$DEST'"
-rsync -az --delete -e "$SSH" "$OUT"/ "$HOST:$DEST/"
+# mktemp is 0700 and macOS rsync has no --chmod: make everything world-readable for Caddy.
+chmod -R u=rwX,go=rX "$OUT"
+# Refuse symlinks: they could point outside the staged tree once on the server.
+links=$(find "$OUT" -type l)
+[ -z "$links" ] || { echo "symlinks in staged output; refusing to deploy:" >&2; echo "$links" >&2; exit 1; }
+
+ssh "$HOST" "mkdir -p '$DEST'"
+rsync -az --safe-links --delete-excluded --delete -e ssh "$OUT"/ "$HOST:$DEST/"
 # Caddy runs as another user: make everything world-readable.
-eval "$SSH" "$HOST" "chmod -R u=rwX,go=rX '$DEST'"
+ssh "$HOST" "chmod -R u=rwX,go=rX '$DEST'"
 echo "Deployed to https://$SLUG.elwazir.org/"
