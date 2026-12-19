@@ -27,5 +27,4 @@ links=$(find "$OUT" -type l)
 ssh "$HOST" "mkdir -p '$DEST'"
 rsync -az --safe-links --delete-excluded --delete -e ssh "$OUT"/ "$HOST:$DEST/"
 # Caddy runs as another user: make everything world-readable.
-ssh "$HOST" "chmod -R u=rwX,go=rX '$DEST'"
 echo "Deployed to https://$SLUG.elwazir.org/"
